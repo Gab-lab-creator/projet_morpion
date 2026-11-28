@@ -68,3 +68,91 @@ void jouer_tour(int tour, int* cln, int* li, char *car, char* t)
     afficher_plateau(t);
     printf("\n");
 }
+
+int solution_ligne(int numero, char* t)
+{
+    int count_x=0;
+    int count_o=0;
+    for(int i=(numero-1)*3; i<numero*3; i++)
+    {   
+        if(t[i] == 'x')
+        {
+            count_x +=1;
+        }
+        if(t[i] == 'o')
+        {
+            count_o +=1;
+        }
+    }
+    return count_o > count_x ? count_o : count_x; //l'op ternaire construit une valeur
+}
+
+int solution_colonne(int numero, char* t)
+{
+    int count_x=0;
+    int count_o=0;
+    for (int i=(numero-1); i<=9; i+=3)
+    {
+        if(t[i] == 'x')
+        {
+            count_x+=1;
+        }
+        if(t[i] == 'o')
+        {
+            count_o+=1;
+        }
+    }
+    return count_o > count_x ? count_o : count_x;
+}
+
+int sol_diag1(char* t)
+{
+    int count_x=0;
+    int count_o=0;
+    for (int i=0; i<=9 ; i=i+4)
+    {
+        if (t[i]== 'x')
+        {
+            count_x++;
+        }
+        if(t[i]== 'o')
+        {
+            count_o++;
+        }
+    }
+    return count_o > count_x ? count_o : count_x;
+}
+
+int sol_diag2(char* t)
+{
+    int count_x=0;
+    int count_o=0;
+    for (int j=2; j<=9; j=j+2)
+    {
+        if (t[j]== 'x')
+        {
+            count_x++;
+        }
+        if(t[j]== 'o')
+        {
+            count_o++;
+        }
+    }
+    return count_o > count_x ? count_o : count_x;
+}
+
+int solution(char* t)
+{
+    for(int i=1; i<4; i++)
+    {
+        if(solution_ligne(i,t)==3 || solution_colonne(i,t)==3 || 
+        sol_diag1(t)==3 || sol_diag2(t)==3)
+        {
+            printf("Solution trouvée\n");
+            return i;
+            break;
+        }
+    }
+    return 0;
+}
+
